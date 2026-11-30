@@ -20,6 +20,12 @@ export async function GET() {
           currency: true,
           currentSavings: true,
           targetEmergencyFund: true,
+          avatarUrl: true,
+          bio: true,
+          jobTitle: true,
+          githubUrl: true,
+          linkedinUrl: true,
+          twitterUrl: true,
         },
       }),
       prisma.incomeSource.findMany({

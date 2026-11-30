@@ -18,6 +18,7 @@ import {
   Layers,
   ArrowUpRight,
   Github,
+  Mail,
 } from 'lucide-react';
 
 export default function LandingPage() {
@@ -70,11 +71,13 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 text-center">
         {/* Release / Tech Badge */}
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300 mb-8 shadow-sm">
+        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300 mb-8 shadow-sm">
           <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="font-semibold text-emerald-400">WealthPulse 2026</span>
           <span className="text-slate-600">|</span>
-          <span>Next.js 14 • PostgreSQL • Vercel Ready</span>
+          <span className="text-slate-300">Engineered by <strong className="text-white">Chelaka Sanahas</strong></span>
+          <span className="text-slate-600">|</span>
+          <span className="text-cyan-400">LKR & Global Currencies</span>
         </div>
 
         {/* Main Headline */}
@@ -108,6 +111,27 @@ export default function LandingPage() {
           >
             <span>Create Free Account</span>
           </Link>
+        </div>
+
+        {/* Creator direct badge */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-400">
+          <span>Engineered by <strong className="text-white">Chelaka Sanahas</strong>:</span>
+          <a
+            href="https://github.com/chelaka123/wealthpulse"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:text-white transition-all"
+          >
+            <Github className="w-3.5 h-3.5 text-white" />
+            <span>GitHub (@chelaka123)</span>
+          </a>
+          <a
+            href="mailto:chelaka2009@gmail.com"
+            className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:text-emerald-400 transition-all"
+          >
+            <Mail className="w-3.5 h-3.5 text-emerald-400" />
+            <span>chelaka2009@gmail.com</span>
+          </a>
         </div>
 
         {/* Proof metrics row */}

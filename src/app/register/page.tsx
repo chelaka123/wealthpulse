@@ -3,17 +3,25 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { TrendingUp, Lock, Mail, User, ArrowRight, PlayCircle, AlertCircle, DollarSign } from 'lucide-react';
+import { TrendingUp, Lock, Mail, User, ArrowRight, PlayCircle, AlertCircle } from 'lucide-react';
 
 export default function RegisterPage() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [currency, setCurrency] = useState('$');
+  const [currency, setCurrency] = useState('LKR');
   const [loading, setLoading] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const currencies = [
+    { code: 'LKR', symbol: 'Rs.', label: 'LKR (Rs.)' },
+    { code: '$', symbol: '$', label: 'USD ($)' },
+    { code: '€', symbol: '€', label: 'EUR (€)' },
+    { code: '£', symbol: '£', label: 'GBP (£)' },
+    { code: '₹', symbol: '₹', label: 'INR (₹)' },
+  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,7 +113,7 @@ export default function RegisterPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. David Miller"
+                  placeholder="e.g. Chelaka Sanahas"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-600 outline-none transition-all"
                 />
               </div>
@@ -120,7 +128,7 @@ export default function RegisterPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
+                  placeholder="chelaka2009@gmail.com"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-slate-600 outline-none transition-all"
                 />
               </div>
@@ -143,20 +151,20 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">Preferred Currency Symbol</label>
-              <div className="grid grid-cols-4 gap-2">
-                {['$', '€', '£', '₹'].map((curr) => (
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">Preferred Currency</label>
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                {currencies.map((curr) => (
                   <button
                     type="button"
-                    key={curr}
-                    onClick={() => setCurrency(curr)}
-                    className={`py-2 rounded-xl text-xs font-bold transition-all border ${
-                      currency === curr
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                    key={curr.code}
+                    onClick={() => setCurrency(curr.symbol)}
+                    className={`py-2 px-1 rounded-xl text-xs font-bold transition-all border text-center ${
+                      currency === curr.symbol || currency === curr.code
+                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-sm'
                         : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
                     }`}
                   >
-                    {curr}
+                    {curr.label}
                   </button>
                 ))}
               </div>

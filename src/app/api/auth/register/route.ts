@@ -28,7 +28,7 @@ export async function POST(req: Request) {
         name: name.trim(),
         email: normalizedEmail,
         password: hashedPassword,
-        currency: currency || '$',
+        currency: currency || 'Rs.',
         currentSavings: 3000,
         targetEmergencyFund: 12000,
         // Starter sample income so they have a clean base to edit

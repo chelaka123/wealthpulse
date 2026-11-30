@@ -1,4 +1,4 @@
-// Prisma PostgreSQL Schema for Vercel + Neon / Supabase Free Database
+// Prisma Schema for WealthPulse (PostgreSQL / Neon & SQLite compatible)
 
 generator client {
   provider = "prisma-client-js"
@@ -14,9 +14,15 @@ model User {
   email                String           @unique
   name                 String
   password             String
-  currency             String           @default("$")
+  currency             String           @default("LKR")
   currentSavings       Float            @default(5000)
   targetEmergencyFund  Float            @default(15000)
+  avatarUrl            String?
+  bio                  String?
+  jobTitle             String?
+  githubUrl            String?
+  linkedinUrl          String?
+  twitterUrl           String?
   createdAt            DateTime         @default(now())
   updatedAt            DateTime         @updatedAt
 

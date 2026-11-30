@@ -51,6 +51,7 @@ export async function getSessionUser() {
         email: true,
         name: true,
         currency: true,
+        avatarUrl: true,
         currentSavings: true,
         targetEmergencyFund: true,
         createdAt: true,
