@@ -1,11 +1,11 @@
-// Prisma Schema for WealthPulse
+// Prisma PostgreSQL Schema for Vercel + Neon / Supabase Free Database
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -47,8 +47,8 @@ model Expense {
   category    String   // RENT_HOUSING, UTILITIES, GROCERIES, HEALTHCARE, SUBSCRIPTIONS, TRANSPORT, ENTERTAINMENT, OTHER
   title       String
   amount      Float
-  frequency   String   @default("MONTHLY") // MONTHLY, ANNUAL
-  dueDateDay  Int?     // Day of month (1-31)
+  frequency   String   @default("MONTHLY")
+  dueDateDay  Int?
   isEssential Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -58,14 +58,14 @@ model Loan {
   id                  String    @id @default(cuid())
   userId              String
   user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  name                String    // Auto Loan, Student Loan, Mortgage, Personal Loan, Credit Card
-  totalPrincipal      Float     // Original amount borrowed
-  remainingBalance    Float     // Current balance owed
-  interestRate        Float     // Annual percentage rate (e.g., 6.5%)
-  monthlyEMI          Float     // Scheduled monthly payment
-  termMonthsTotal     Int       // Original loan duration in months
-  monthsRemaining     Int       // Remaining duration in months
-  extraMonthlyPayment Float     @default(0) // Extra principal payoff amount
+  name                String
+  totalPrincipal      Float
+  remainingBalance    Float
+  interestRate        Float
+  monthlyEMI          Float
+  termMonthsTotal     Int
+  monthsRemaining     Int
+  extraMonthlyPayment Float     @default(0)
   startDate           DateTime?
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
@@ -75,12 +75,12 @@ model InvestmentPlan {
   id                   String   @id @default(cuid())
   userId               String
   user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  title                String   // e.g. "Financial Freedom Fund", "High-Yield S&P 500"
-  targetWealth         Float    // Target goal e.g. $500,000
-  initialInvestment    Float    // Starting lump sum
-  monthlyContribution  Float    // Amount invested each month
-  expectedAnnualReturn Float    // Expected annual ROI % (e.g. 9.5%)
-  riskProfile          String   @default("BALANCED") // CONSERVATIVE, BALANCED, AGGRESSIVE, CUSTOM
+  title                String
+  targetWealth         Float
+  initialInvestment    Float
+  monthlyContribution  Float
+  expectedAnnualReturn Float
+  riskProfile          String   @default("BALANCED")
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 }
