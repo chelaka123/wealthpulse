@@ -1,0 +1,86 @@
+// Prisma PostgreSQL Schema for Vercel + Neon / Supabase Free Database
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String           @id @default(cuid())
+  email                String           @unique
+  name                 String
+  password             String
+  currency             String           @default("$")
+  currentSavings       Float            @default(5000)
+  targetEmergencyFund  Float            @default(15000)
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  incomes              IncomeSource[]
+  expenses             Expense[]
+  loans                Loan[]
+  investments          InvestmentPlan[]
+}
+
+model IncomeSource {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  type           String   @default("JOB_SALARY") // JOB_SALARY, SIDE_BUSINESS, FREELANCE, DIVIDENDS, OTHER
+  amount         Float
+  frequency      String   @default("MONTHLY")    // MONTHLY, ANNUAL, BI_WEEKLY
+  isTaxDeducted  Boolean  @default(true)
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    String   // RENT_HOUSING, UTILITIES, GROCERIES, HEALTHCARE, SUBSCRIPTIONS, TRANSPORT, ENTERTAINMENT, OTHER
+  title       String
+  amount      Float
+  frequency   String   @default("MONTHLY")
+  dueDateDay  Int?
+  isEssential Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Loan {
+  id                  String    @id @default(cuid())
+  userId              String
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name                String
+  totalPrincipal      Float
+  remainingBalance    Float
+  interestRate        Float
+  monthlyEMI          Float
+  termMonthsTotal     Int
+  monthsRemaining     Int
+  extraMonthlyPayment Float     @default(0)
+  startDate           DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model InvestmentPlan {
+  id                   String   @id @default(cuid())
+  userId               String
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title                String
+  targetWealth         Float
+  initialInvestment    Float
+  monthlyContribution  Float
+  expectedAnnualReturn Float
+  riskProfile          String   @default("BALANCED")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
