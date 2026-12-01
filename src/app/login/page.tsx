@@ -55,41 +55,41 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
+    <div className="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md min-w-0">
         {/* Card Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-4 shadow-lg shadow-emerald-500/10">
             <TrendingUp className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Welcome Back</h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Access your personal financial dashboard & wealth projections
+          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            Access your personal financial dashboard &amp; wealth projections
           </p>
         </div>
 
         {/* Quick Demo Access banner */}
-        <div className="mb-6 p-4 rounded-2xl bg-slate-900 border border-emerald-500/30 text-left flex items-center justify-between shadow-md">
-          <div className="pr-3">
+        <div className="mb-6 p-4 rounded-2xl bg-slate-900 border border-emerald-500/30 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+          <div className="min-w-0">
             <div className="text-xs font-semibold text-emerald-400">Recruiter / Portfolio Reviewer?</div>
             <div className="text-[11px] text-slate-400">Skip registration with 1-click seeded data</div>
           </div>
           <button
             onClick={handleLaunchDemo}
             disabled={demoLoading}
-            className="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs hover:bg-emerald-400 transition-all flex items-center space-x-1.5 whitespace-nowrap shadow-sm"
+            className="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs hover:bg-emerald-400 transition-all flex items-center space-x-1.5 whitespace-nowrap shadow-sm cool-button"
           >
-            <PlayCircle className="w-3.5 h-3.5" />
+            <PlayCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{demoLoading ? 'Loading...' : 'Instant Demo'}</span>
           </button>
         </div>
 
         {/* Form */}
-        <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl backdrop-blur-xl">
+        <div className="p-5 sm:p-8 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl backdrop-blur-xl">
           {error && (
             <div className="mb-6 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs flex items-center space-x-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{error}</span>
+              <span className="break-words">{error}</span>
             </div>
           )}
 
@@ -127,7 +127,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center space-x-2"
+              className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center space-x-2 cool-button"
             >
               <span>{loading ? 'Signing in...' : 'Sign In'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -135,7 +135,7 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 pt-6 border-t border-slate-800 text-center text-xs text-slate-400">
-            Don't have an account yet?{' '}
+            Don&apos;t have an account yet?{' '}
             <Link href="/register" className="text-emerald-400 font-semibold hover:underline">
               Create an account
             </Link>

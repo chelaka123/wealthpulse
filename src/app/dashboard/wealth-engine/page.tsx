@@ -4,18 +4,10 @@ import React, { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import {
   Sparkles,
-  TrendingUp,
   Target,
-  DollarSign,
-  Calendar,
   Zap,
-  ShieldCheck,
-  Percent,
-  Layers,
-  ArrowRight,
   Save,
   CheckCircle2,
-  Info,
 } from 'lucide-react';
 import {
   AreaChart,
@@ -35,11 +27,10 @@ export default function WealthEnginePage() {
   const [savingPlan, setSavingPlan] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  // Core Simulator State
   const [targetWealth, setTargetWealth] = useState<number>(500000);
   const [initialInvestment, setInitialInvestment] = useState<number>(10000);
   const [monthlyContribution, setMonthlyContribution] = useState<number>(1500);
-  const [annualReturnRate, setAnnualReturnRate] = useState<number>(9.6); // S&P 500 benchmark
+  const [annualReturnRate, setAnnualReturnRate] = useState<number>(9.6);
   const [adjustForInflation, setAdjustForInflation] = useState<boolean>(false);
   const [riskProfile, setRiskProfile] = useState<string>('BALANCED');
 
@@ -51,7 +42,6 @@ export default function WealthEnginePage() {
           const json = await res.json();
           setData(json);
 
-          // If user has saved investment plan, load it
           if (json.investments && json.investments.length > 0) {
             const plan = json.investments[0];
             setTargetWealth(plan.targetWealth);
@@ -60,7 +50,6 @@ export default function WealthEnginePage() {
             setAnnualReturnRate(plan.expectedAnnualReturn);
             setRiskProfile(plan.riskProfile);
           } else if (json.metrics?.netMonthlySurplus > 0) {
-            // Preload with their actual monthly surplus!
             setMonthlyContribution(Math.round(json.metrics.netMonthlySurplus * 0.75));
           }
         }
@@ -75,9 +64,8 @@ export default function WealthEnginePage() {
   }, []);
 
   const { user, metrics = {} } = data || {};
-  const currency = user?.currency || '$';
+  const currency = user?.currency || 'Rs.';
 
-  // Run the dynamic simulation
   const simulation = simulateInvestmentHorizon({
     initialInvestment,
     monthlyContribution,
@@ -89,7 +77,6 @@ export default function WealthEnginePage() {
 
   const ruleOf72DoublingYears = (72 / (annualReturnRate || 1)).toFixed(1);
 
-  // Target date calculation
   const currentDate = new Date();
   const targetDate = new Date();
   if (simulation.totalMonthsToTarget) {
@@ -141,29 +128,33 @@ export default function WealthEnginePage() {
     );
   }
 
+  const milestoneRows = simulation.trajectory
+    .filter((p) => p.year === 1 || p.year % 2 === 0 || p.year === simulation.yearsToTarget)
+    .slice(0, 10);
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-        <div>
-          <div className="flex items-center space-x-2">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Wealth Horizon & Profit Engine
+              Wealth Horizon &amp; Profit Engine
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center space-x-1">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center space-x-1 shrink-0">
               <Sparkles className="w-3 h-3" />
               <span>Compound Simulator</span>
             </span>
           </div>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            "How much do I need to invest, and in how many years will compound growth generate my profit goal?"
+            &quot;How much do I need to invest, and in how many years will compound growth generate my profit goal?&quot;
           </p>
         </div>
 
         <button
           onClick={handleSavePlan}
           disabled={savingPlan}
-          className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all"
+          className="w-full sm:w-auto justify-center flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all cool-button shrink-0"
         >
           {savedSuccess ? (
             <>
@@ -180,43 +171,43 @@ export default function WealthEnginePage() {
       </div>
 
       {/* Primary Freedom Horizon Banner */}
-      <div className="p-8 rounded-3xl bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-500/30 shadow-2xl relative overflow-hidden">
+      <div className="p-5 sm:p-8 rounded-3xl bg-emerald-50/70 dark:bg-gradient-to-br dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-950 border border-emerald-500/30 shadow-xl relative overflow-hidden">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
-              <Zap className="w-4 h-4" />
+          <div className="min-w-0">
+            <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">
+              <Zap className="w-4 h-4 shrink-0" />
               <span>Calculated Horizon to Freedom Target</span>
             </div>
-            <div className="text-4xl sm:text-6xl font-black text-white tracking-tight flex items-baseline gap-3">
-              <span className="text-emerald-400 font-mono">{simulation.yearsToTarget}</span>
-              <span className="text-2xl font-semibold text-slate-300">Years</span>
+            <div className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight flex flex-wrap items-baseline gap-2 sm:gap-3">
+              <span className="text-emerald-600 dark:text-emerald-400 font-mono">{simulation.yearsToTarget}</span>
+              <span className="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300">Years</span>
               {simulation.monthsRemaining > 0 && (
                 <>
-                  <span className="text-teal-400 font-mono">{simulation.monthsRemaining}</span>
-                  <span className="text-2xl font-semibold text-slate-300">Months</span>
+                  <span className="text-teal-600 dark:text-teal-400 font-mono">{simulation.monthsRemaining}</span>
+                  <span className="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300">Months</span>
                 </>
               )}
             </div>
-            <p className="text-sm text-slate-300 mt-3 flex items-center space-x-2">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 flex flex-wrap items-center gap-1.5">
               <span>Target Wealth of</span>
-              <strong className="text-white font-mono">{currency}{targetWealth.toLocaleString()}</strong>
+              <strong className="text-slate-900 dark:text-white font-mono">{currency}{targetWealth.toLocaleString()}</strong>
               <span>reached by</span>
-              <strong className="text-emerald-400">{formattedTargetDate}</strong>
+              <strong className="text-emerald-600 dark:text-emerald-400">{formattedTargetDate}</strong>
             </p>
           </div>
 
-          {/* Compound Profit Summary Box */}
-          <div className="w-full lg:w-auto p-5 rounded-2xl bg-slate-950/80 border border-emerald-500/30 flex items-center justify-between lg:justify-start space-x-6">
-            <div>
-              <div className="text-[11px] uppercase font-semibold text-slate-400">Total Deposits</div>
-              <div className="text-xl font-bold font-mono text-slate-200 mt-0.5">
+          {/* Compound Profit Summary Box — Responsive stack on mobile */}
+          <div className="w-full lg:w-auto p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-950/80 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between lg:justify-start gap-3 sm:gap-6 min-w-0">
+            <div className="min-w-0">
+              <div className="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Total Deposits</div>
+              <div className="text-lg sm:text-xl font-bold font-mono text-slate-900 dark:text-slate-200 mt-0.5 break-words">
                 {currency}{(simulation.projectedTotalInvested || 0).toLocaleString()}
               </div>
             </div>
-            <div className="text-2xl text-emerald-500 font-bold">+</div>
-            <div>
-              <div className="text-[11px] uppercase font-bold text-emerald-400">Pure Compound Profit</div>
-              <div className="text-2xl font-black font-mono text-emerald-400 mt-0.5">
+            <div className="text-xl sm:text-2xl text-emerald-500 font-bold hidden sm:block">+</div>
+            <div className="min-w-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200 dark:border-slate-800 w-full sm:w-auto">
+              <div className="text-[11px] uppercase font-bold text-emerald-600 dark:text-emerald-400">Pure Compound Profit</div>
+              <div className="text-xl sm:text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5 break-words">
                 +{currency}{(simulation.projectedTotalProfit || 0).toLocaleString()}
               </div>
             </div>
@@ -225,17 +216,17 @@ export default function WealthEnginePage() {
       </div>
 
       {/* Interactive Controls & Settings Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         {/* Left Column: Sliders & Variables */}
-        <div className="lg:col-span-1 p-6 sm:p-7 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-6">
+        <div className="lg:col-span-1 p-5 sm:p-7 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-6 min-w-0">
           <h2 className="text-base font-bold text-white flex items-center space-x-2">
-            <Target className="w-4 h-4 text-emerald-400" />
+            <Target className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>Investment Parameters</span>
           </h2>
 
           {/* 1. Target Wealth Goal */}
           <div>
-            <div className="flex justify-between items-baseline mb-2">
+            <div className="flex flex-wrap justify-between items-baseline gap-1 mb-2">
               <span className="text-xs font-semibold text-slate-300">Target Wealth Goal:</span>
               <span className="text-base font-bold text-emerald-400 font-mono">
                 {currency}{targetWealth.toLocaleString()}
@@ -260,7 +251,7 @@ export default function WealthEnginePage() {
 
           {/* 2. Monthly Contribution */}
           <div>
-            <div className="flex justify-between items-baseline mb-2">
+            <div className="flex flex-wrap justify-between items-baseline gap-1 mb-2">
               <span className="text-xs font-semibold text-slate-300">Monthly Contribution:</span>
               <span className="text-base font-bold text-cyan-400 font-mono">
                 {currency}{monthlyContribution.toLocaleString()} / mo
@@ -281,9 +272,8 @@ export default function WealthEnginePage() {
               <span>{currency}6,000/mo</span>
             </div>
 
-            {/* Quick Presets from Surplus */}
             {metrics.netMonthlySurplus > 0 && (
-              <div className="mt-3 flex items-center space-x-2 text-[11px]">
+              <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
                 <span className="text-slate-400">From Surplus ({currency}{metrics.netMonthlySurplus}):</span>
                 <button
                   type="button"
@@ -312,7 +302,7 @@ export default function WealthEnginePage() {
 
           {/* 3. Starting Capital */}
           <div>
-            <div className="flex justify-between items-baseline mb-2">
+            <div className="flex flex-wrap justify-between items-baseline gap-1 mb-2">
               <span className="text-xs font-semibold text-slate-300">Starting Capital:</span>
               <span className="text-base font-bold text-white font-mono">
                 {currency}{initialInvestment.toLocaleString()}
@@ -351,7 +341,7 @@ export default function WealthEnginePage() {
                 }`}
               >
                 <div className="font-bold">6.5%</div>
-                <div className="text-[10px] text-slate-500">Bonds & Div</div>
+                <div className="text-[10px] text-slate-500">Bonds</div>
               </button>
 
               <button
@@ -367,7 +357,7 @@ export default function WealthEnginePage() {
                 }`}
               >
                 <div className="font-bold">9.6%</div>
-                <div className="text-[10px] text-slate-500">S&P 500</div>
+                <div className="text-[10px] text-slate-500">S&amp;P 500</div>
               </button>
 
               <button
@@ -383,18 +373,18 @@ export default function WealthEnginePage() {
                 }`}
               >
                 <div className="font-bold">12.0%</div>
-                <div className="text-[10px] text-slate-500">Tech / Growth</div>
+                <div className="text-[10px] text-slate-500">Growth</div>
               </button>
             </div>
           </div>
 
           {/* Inflation Toggle */}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
             <span className="text-xs text-slate-300 font-medium">Adjust for 2.5% Inflation:</span>
             <button
               type="button"
               onClick={() => setAdjustForInflation(!adjustForInflation)}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition-all ${
+              className={`w-11 h-6 flex items-center rounded-full p-1 transition-all shrink-0 ${
                 adjustForInflation ? 'bg-emerald-500' : 'bg-slate-800'
               }`}
             >
@@ -407,32 +397,31 @@ export default function WealthEnginePage() {
           </div>
         </div>
 
-        {/* Right 2 Columns: Growth Chart & Compounding Curve */}
-        <div className="lg:col-span-2 p-6 sm:p-7 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
-          <div>
+        {/* Right 2 Columns: Growth Chart */}
+        <div className="lg:col-span-2 p-5 sm:p-7 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between min-w-0">
+          <div className="min-w-0">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-6">
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-base font-bold text-white">
                   Exponential Compound Growth Trajectory
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Principal Deposited (Navy) vs Pure Compound Interest Profit (Green Area)
+                  Principal Deposited vs Pure Compound Interest Profit
                 </p>
               </div>
 
-              <div className="flex items-center space-x-3 text-xs">
+              <div className="flex items-center text-xs shrink-0">
                 <span className="px-2.5 py-1 bg-slate-800 rounded-lg text-slate-300">
-                  Doubles every <strong>{ruleOf72DoublingYears} years</strong>
+                  Doubles every <strong>{ruleOf72DoublingYears} yrs</strong>
                 </span>
               </div>
             </div>
 
-            {/* Recharts Compound Area Chart */}
-            <div className="h-72 w-full">
+            <div className="h-64 sm:h-72 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   data={simulation.trajectory}
-                  margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+                  margin={{ top: 10, right: 8, left: -12, bottom: 0 }}
                 >
                   <defs>
                     <linearGradient id="profitGrad" x1="0" y1="0" x2="0" y2="1">
@@ -448,12 +437,12 @@ export default function WealthEnginePage() {
                   <XAxis
                     dataKey="year"
                     stroke="#64748b"
-                    fontSize={11}
+                    fontSize={10}
                     tickFormatter={(yr) => `Yr ${yr}`}
                   />
                   <YAxis
                     stroke="#64748b"
-                    fontSize={11}
+                    fontSize={10}
                     tickFormatter={(val) => `${currency}${(val / 1000).toFixed(0)}k`}
                   />
                   <Tooltip
@@ -467,14 +456,15 @@ export default function WealthEnginePage() {
                       borderColor: '#1e293b',
                       borderRadius: '12px',
                       fontSize: '12px',
+                      color: '#f8fafc',
                     }}
                   />
                   <Legend
                     verticalAlign="top"
                     height={36}
                     formatter={(value) => (
-                      <span className="text-xs text-slate-300">
-                        {value === 'totalProfit' ? 'Compound Profit (Capital Gains)' : 'Principal Invested'}
+                      <span className="text-[11px] sm:text-xs text-slate-300">
+                        {value === 'totalProfit' ? 'Compound Profit' : 'Principal Invested'}
                       </span>
                     )}
                   />
@@ -498,22 +488,22 @@ export default function WealthEnginePage() {
           </div>
 
           {/* Quick Insights Footer */}
-          <div className="pt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+          <div className="pt-4 mt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex sm:block justify-between items-center">
               <span className="text-slate-400">At Year 5:</span>
-              <div className="font-bold text-white font-mono mt-0.5">
+              <div className="font-bold text-white font-mono sm:mt-0.5">
                 {currency}{simulation.trajectory[5]?.portfolioValue.toLocaleString() || 'N/A'}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex sm:block justify-between items-center">
               <span className="text-slate-400">At Year 10:</span>
-              <div className="font-bold text-white font-mono mt-0.5">
+              <div className="font-bold text-white font-mono sm:mt-0.5">
                 {currency}{simulation.trajectory[10]?.portfolioValue.toLocaleString() || 'N/A'}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 flex sm:block justify-between items-center">
               <span className="text-slate-400">At Year 20:</span>
-              <div className="font-bold text-emerald-400 font-mono mt-0.5">
+              <div className="font-bold text-emerald-400 font-mono sm:mt-0.5">
                 {currency}{simulation.trajectory[20]?.portfolioValue.toLocaleString() || 'N/A'}
               </div>
             </div>
@@ -521,16 +511,58 @@ export default function WealthEnginePage() {
         </div>
       </div>
 
-      {/* Milestone Checkpoints Table */}
+      {/* Milestone Checkpoints: Mobile Cards (md:hidden) + Desktop Table (hidden md:block) */}
       <div className="rounded-3xl bg-slate-900/60 border border-slate-800 overflow-hidden">
-        <div className="p-6 border-b border-slate-800 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white">Year-by-Year Wealth Horizon Table</h2>
+        <div className="p-4 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base sm:text-lg font-bold text-white">Year-by-Year Wealth Horizon</h2>
           <span className="text-xs text-slate-400">
-            Simulated portfolio milestones at {annualReturnRate}% annual return
+            Simulated milestones at {annualReturnRate}% annual return
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Card View — Zero horizontal scroll needed! */}
+        <div className="md:hidden divide-y divide-slate-800/80">
+          {milestoneRows.map((point) => (
+            <div
+              key={point.year}
+              className={`p-4 space-y-2 ${
+                point.year === simulation.yearsToTarget ? 'bg-emerald-500/10' : ''
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm font-bold text-white">Year {point.year}</span>
+                  {point.year === simulation.yearsToTarget && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950">
+                      GOAL REACHED! 🎉
+                    </span>
+                  )}
+                </div>
+                <span className="text-sm font-black font-mono text-white">
+                  {currency}{point.portfolioValue.toLocaleString()}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                <div>
+                  <span className="text-slate-400 block">Deposited</span>
+                  <span className="font-mono text-slate-300 font-semibold">
+                    {currency}{point.totalInvested.toLocaleString()}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="text-emerald-400 block">Compound Profit</span>
+                  <span className="font-mono text-emerald-400 font-bold">
+                    +{currency}{point.totalProfit.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-800 bg-slate-950/50 text-slate-400 uppercase tracking-wider font-semibold">
@@ -542,38 +574,35 @@ export default function WealthEnginePage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/80 font-mono">
-              {simulation.trajectory
-                .filter((p) => p.year === 1 || p.year % 2 === 0 || p.year === simulation.yearsToTarget)
-                .slice(0, 10)
-                .map((point) => (
-                  <tr
-                    key={point.year}
-                    className={`hover:bg-slate-800/20 transition-colors ${
-                      point.year === simulation.yearsToTarget ? 'bg-emerald-950/20' : ''
-                    }`}
-                  >
-                    <td className="py-3.5 px-6 font-sans font-bold text-white flex items-center space-x-2">
-                      <span>Year {point.year}</span>
-                      {point.year === simulation.yearsToTarget && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950">
-                          GOAL REACHED! 🎉
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-6 text-slate-300">
-                      {currency}{point.totalInvested.toLocaleString()}
-                    </td>
-                    <td className="py-3.5 px-6 text-emerald-400 font-bold">
-                      +{currency}{point.totalProfit.toLocaleString()}
-                    </td>
-                    <td className="py-3.5 px-6 font-bold text-white text-sm">
-                      {currency}{point.portfolioValue.toLocaleString()}
-                    </td>
-                    <td className="py-3.5 px-6 text-slate-400">
-                      {currency}{point.inflationAdjustedValue.toLocaleString()}
-                    </td>
-                  </tr>
-                ))}
+              {milestoneRows.map((point) => (
+                <tr
+                  key={point.year}
+                  className={`hover:bg-slate-800/20 transition-colors ${
+                    point.year === simulation.yearsToTarget ? 'bg-emerald-500/10' : ''
+                  }`}
+                >
+                  <td className="py-3.5 px-6 font-sans font-bold text-white flex items-center space-x-2">
+                    <span>Year {point.year}</span>
+                    {point.year === simulation.yearsToTarget && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-slate-950">
+                        GOAL REACHED! 🎉
+                      </span>
+                    )}
+                  </td>
+                  <td className="py-3.5 px-6 text-slate-300">
+                    {currency}{point.totalInvested.toLocaleString()}
+                  </td>
+                  <td className="py-3.5 px-6 text-emerald-400 font-bold">
+                    +{currency}{point.totalProfit.toLocaleString()}
+                  </td>
+                  <td className="py-3.5 px-6 font-bold text-white text-sm">
+                    {currency}{point.portfolioValue.toLocaleString()}
+                  </td>
+                  <td className="py-3.5 px-6 text-slate-400">
+                    {currency}{point.inflationAdjustedValue.toLocaleString()}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

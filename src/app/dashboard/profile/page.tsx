@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import confetti from 'canvas-confetti';
 import {
   User,
@@ -10,10 +11,8 @@ import {
   Github,
   Linkedin,
   Twitter,
-  DollarSign,
   Save,
   CheckCircle2,
-  Sparkles,
   ShieldCheck,
   Globe,
   Upload,
@@ -28,11 +27,11 @@ const AVATAR_PRESETS = [
 ];
 
 export default function ProfilePage() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  // Profile form state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [jobTitle, setJobTitle] = useState('Software Engineer & Creator');
@@ -117,6 +116,7 @@ export default function ProfilePage() {
       if (res.ok) {
         setSavedSuccess(true);
         confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+        router.refresh();
         setTimeout(() => setSavedSuccess(false), 3500);
       }
     } catch (err) {
@@ -134,21 +134,13 @@ export default function ProfilePage() {
     );
   }
 
-  const currencies = [
-    { code: 'LKR', symbol: 'Rs.', label: 'LKR (Rs. - Sri Lanka)' },
-    { code: 'USD', symbol: '$', label: 'USD ($)' },
-    { code: 'EUR', symbol: '€', label: 'EUR (€)' },
-    { code: 'GBP', symbol: '£', label: 'GBP (£)' },
-    { code: 'INR', symbol: '₹', label: 'INR (₹)' },
-  ];
-
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Top Banner Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-        <div>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+        <div className="min-w-0">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Personal Profile & Settings
+            Personal Profile &amp; Settings
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
             Customize your avatar photo, preferred currency, social links, and bio
@@ -158,7 +150,7 @@ export default function ProfilePage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all"
+          className="w-full sm:w-auto justify-center flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all cool-button shrink-0"
         >
           {savedSuccess ? (
             <>
@@ -174,12 +166,12 @@ export default function ProfilePage() {
         </button>
       </div>
 
-      <form onSubmit={handleSave} className="space-y-8">
+      <form onSubmit={handleSave} className="space-y-6 sm:space-y-8">
         {/* Profile Photo Card */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-6">
+        <div className="p-5 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-6">
           <h2 className="text-base font-bold text-white flex items-center space-x-2">
-            <Camera className="w-4 h-4 text-emerald-400" />
-            <span>Profile Photo & Avatar</span>
+            <Camera className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Profile Photo &amp; Avatar</span>
           </h2>
 
           <div className="flex flex-col sm:flex-row items-center gap-6">
@@ -206,7 +198,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Upload & Preset Options */}
-            <div className="space-y-3 flex-1 text-center sm:text-left">
+            <div className="space-y-3 flex-1 min-w-0 text-center sm:text-left w-full">
               <div>
                 <input
                   type="file"
@@ -220,8 +212,8 @@ export default function ProfilePage() {
                   onClick={() => fileInputRef.current?.click()}
                   className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 transition-all inline-flex items-center space-x-2"
                 >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Upload Photo from Computer</span>
+                  <Upload className="w-3.5 h-3.5 shrink-0" />
+                  <span>Upload Photo from Device</span>
                 </button>
                 <p className="text-[11px] text-slate-500 mt-1">
                   Supports JPG, PNG, GIF or WebP (Max 2MB).
@@ -233,7 +225,7 @@ export default function ProfilePage() {
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
                   Or pick a ready avatar:
                 </span>
-                <div className="flex items-center justify-center sm:justify-start space-x-2">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   {AVATAR_PRESETS.map((preset, idx) => (
                     <button
                       key={idx}
@@ -253,14 +245,14 @@ export default function ProfilePage() {
         </div>
 
         {/* Identity & Basic Info Card */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-5">
+        <div className="p-5 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-5">
           <h2 className="text-base font-bold text-white flex items-center space-x-2">
-            <User className="w-4 h-4 text-cyan-400" />
+            <User className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>Personal Information</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
               <input
                 type="text"
@@ -271,7 +263,7 @@ export default function ProfilePage() {
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
@@ -286,7 +278,7 @@ export default function ProfilePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1">Professional Title</label>
               <div className="relative">
                 <Briefcase className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
@@ -300,8 +292,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* Preferred Currency with LKR First */}
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1">
                 Active Currency Symbol
               </label>
@@ -333,11 +324,11 @@ export default function ProfilePage() {
         </div>
 
         {/* Social Media Accounts Card */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-5">
+        <div className="p-5 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-5">
           <div>
             <h2 className="text-base font-bold text-white flex items-center space-x-2">
-              <Globe className="w-4 h-4 text-indigo-400" />
-              <span>Social Media Accounts & Portfolio Links</span>
+              <Globe className="w-4 h-4 text-indigo-400 shrink-0" />
+              <span>Social Media Accounts &amp; Portfolio Links</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
               These links appear on your website header and footer to showcase your portfolio.
@@ -345,9 +336,9 @@ export default function ProfilePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center space-x-1.5">
-                <Github className="w-3.5 h-3.5 text-white" />
+                <Github className="w-3.5 h-3.5 text-white shrink-0" />
                 <span>GitHub URL</span>
               </label>
               <input
@@ -355,13 +346,13 @@ export default function ProfilePage() {
                 value={githubUrl}
                 onChange={(e) => setGithubUrl(e.target.value)}
                 placeholder="https://github.com/chelaka123"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500 font-mono text-xs"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:border-emerald-500 font-mono text-xs"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center space-x-1.5">
-                <Linkedin className="w-3.5 h-3.5 text-cyan-400" />
+                <Linkedin className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span>LinkedIn URL</span>
               </label>
               <input
@@ -369,13 +360,13 @@ export default function ProfilePage() {
                 value={linkedinUrl}
                 onChange={(e) => setLinkedinUrl(e.target.value)}
                 placeholder="https://linkedin.com/in/chelaka"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500 font-mono text-xs"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:border-emerald-500 font-mono text-xs"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center space-x-1.5">
-                <Twitter className="w-3.5 h-3.5 text-sky-400" />
+                <Twitter className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                 <span>Twitter / X</span>
               </label>
               <input
@@ -383,21 +374,21 @@ export default function ProfilePage() {
                 value={twitterUrl}
                 onChange={(e) => setTwitterUrl(e.target.value)}
                 placeholder="https://x.com/chelaka"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white outline-none focus:border-emerald-500 font-mono text-xs"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:border-emerald-500 font-mono text-xs"
               />
             </div>
           </div>
         </div>
 
         {/* Emergency Fund & Savings Settings */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-5">
+        <div className="p-5 sm:p-8 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-5">
           <h2 className="text-base font-bold text-white flex items-center space-x-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Emergency Fund & Savings Targets</span>
+            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Emergency Fund &amp; Savings Targets</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1">
                 Current Liquid Savings ({currency})
               </label>
@@ -410,7 +401,7 @@ export default function ProfilePage() {
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-medium text-slate-300 mb-1">
                 Target Emergency Fund ({currency})
               </label>
@@ -430,9 +421,9 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-sm shadow-xl shadow-emerald-500/25 transition-all flex items-center justify-center space-x-2"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-sm shadow-xl shadow-emerald-500/25 transition-all flex items-center justify-center space-x-2 cool-button"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 shrink-0" />
             <span>{saving ? 'Saving Profile...' : 'Save Profile & Update All Currencies'}</span>
           </button>
         </div>
