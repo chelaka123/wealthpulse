@@ -2,18 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 import {
-  Receipt,
   Plus,
   Trash2,
   Building,
   Zap,
   ShoppingBag,
-  CreditCard,
-  Calendar,
-  CheckCircle2,
   X,
-  PieChart as PieIcon,
-  Tag,
 } from 'lucide-react';
 
 export default function ExpensesManagerPage() {
@@ -22,13 +16,12 @@ export default function ExpensesManagerPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // Form state
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('RENT_HOUSING');
   const [amount, setAmount] = useState('');
-  const [frequency, setFrequency] = useState('MONTHLY');
+  const [frequency] = useState('MONTHLY');
   const [dueDateDay, setDueDateDay] = useState('');
-  const [isEssential, setIsEssential] = useState(true);
+  const [isEssential] = useState(true);
 
   const fetchExpensesData = async () => {
     try {
@@ -112,9 +105,8 @@ export default function ExpensesManagerPage() {
   }
 
   const { user, expenses = [], metrics = {} } = data || {};
-  const currency = user?.currency || '$';
+  const currency = user?.currency || 'Rs.';
 
-  // Group expenses into Rent vs Utilities vs Other
   const rentExpenses = expenses.filter((e: any) => e.category === 'RENT_HOUSING');
   const utilityExpenses = expenses.filter(
     (e: any) => e.category === 'UTILITIES' || e.category === 'SUBSCRIPTIONS'
@@ -124,15 +116,15 @@ export default function ExpensesManagerPage() {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-        <div>
-          <div className="flex items-center space-x-2">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Bills, Rent & Living Costs
+              Bills, Rent &amp; Living Costs
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shrink-0">
               {expenses.length} Recurring Items
             </span>
           </div>
@@ -143,7 +135,7 @@ export default function ExpensesManagerPage() {
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition-all"
+          className="w-full sm:w-auto justify-center flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition-all cool-button shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add Bill or Rent</span>
@@ -151,22 +143,22 @@ export default function ExpensesManagerPage() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+        <div className="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800 interactive-card min-w-0">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             Total Monthly Living Outflow
           </span>
-          <div className="mt-2 text-3xl font-extrabold text-white font-mono">
+          <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-white font-mono break-words">
             {currency}{(metrics.totalMonthlyExpenses || 0).toLocaleString()}
           </div>
           <p className="text-xs text-slate-500 mt-1">Rent + Utilities + Essentials</p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+        <div className="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800 interactive-card min-w-0">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            Housing & Rent
+            Housing &amp; Rent
           </span>
-          <div className="mt-2 text-3xl font-extrabold text-indigo-400 font-mono">
+          <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-indigo-400 font-mono break-words">
             {currency}{(metrics.rentAndHousing || 0).toLocaleString()}
           </div>
           <p className="text-xs text-slate-500 mt-1">
@@ -176,14 +168,14 @@ export default function ExpensesManagerPage() {
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+        <div className="p-5 sm:p-6 rounded-2xl bg-slate-900/60 border border-slate-800 interactive-card min-w-0">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            Utilities & Subscriptions
+            Utilities &amp; Subscriptions
           </span>
-          <div className="mt-2 text-3xl font-extrabold text-cyan-400 font-mono">
+          <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono break-words">
             {currency}{(metrics.billsAndUtilities || 0).toLocaleString()}
           </div>
-          <p className="text-xs text-slate-500 mt-1">Power, gas, mobile & internet</p>
+          <p className="text-xs text-slate-500 mt-1">Power, gas, mobile &amp; internet</p>
         </div>
       </div>
 
@@ -191,10 +183,10 @@ export default function ExpensesManagerPage() {
       <div className="space-y-6">
         {/* Housing & Rent Section */}
         <div className="rounded-3xl bg-slate-900/60 border border-slate-800 overflow-hidden">
-          <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
+          <div className="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-950/40">
             <div className="flex items-center space-x-2">
-              <Building className="w-5 h-5 text-indigo-400" />
-              <h2 className="text-base font-bold text-white">Rent & Housing</h2>
+              <Building className="w-5 h-5 text-indigo-400 shrink-0" />
+              <h2 className="text-base font-bold text-white">Rent &amp; Housing</h2>
             </div>
             <span className="text-xs font-mono text-indigo-400 font-semibold">
               {currency}{(metrics.rentAndHousing || 0).toLocaleString()} / mo
@@ -206,15 +198,15 @@ export default function ExpensesManagerPage() {
               <div className="p-6 text-center text-xs text-slate-400">No rent or housing logged.</div>
             ) : (
               rentExpenses.map((exp: any) => (
-                <div key={exp.id} className="p-5 flex items-center justify-between hover:bg-slate-800/20">
-                  <div>
-                    <span className="font-semibold text-white text-sm">{exp.title}</span>
-                    <div className="text-[11px] text-slate-400 flex items-center space-x-2 mt-0.5">
+                <div key={exp.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-slate-800/20">
+                  <div className="min-w-0 flex-1">
+                    <span className="font-semibold text-white text-sm break-words block">{exp.title}</span>
+                    <div className="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                       {exp.dueDateDay && <span>Due on day {exp.dueDateDay} of each month</span>}
                       <span className="text-emerald-400">Essential Fixed Cost</span>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-4">
+                  <div className="flex items-center justify-between sm:justify-end space-x-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/60">
                     <span className="text-base font-bold font-mono text-white">
                       {currency}{exp.amount.toLocaleString()} / mo
                     </span>
@@ -233,10 +225,10 @@ export default function ExpensesManagerPage() {
 
         {/* Utilities & Bills Section */}
         <div className="rounded-3xl bg-slate-900/60 border border-slate-800 overflow-hidden">
-          <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
+          <div className="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-950/40">
             <div className="flex items-center space-x-2">
-              <Zap className="w-5 h-5 text-cyan-400" />
-              <h2 className="text-base font-bold text-white">Utilities & Recurring Bills</h2>
+              <Zap className="w-5 h-5 text-cyan-400 shrink-0" />
+              <h2 className="text-base font-bold text-white">Utilities &amp; Recurring Bills</h2>
             </div>
             <span className="text-xs font-mono text-cyan-400 font-semibold">
               {currency}{(metrics.billsAndUtilities || 0).toLocaleString()} / mo
@@ -248,17 +240,17 @@ export default function ExpensesManagerPage() {
               <div className="p-6 text-center text-xs text-slate-400">No utility bills logged.</div>
             ) : (
               utilityExpenses.map((exp: any) => (
-                <div key={exp.id} className="p-5 flex items-center justify-between hover:bg-slate-800/20">
-                  <div>
-                    <span className="font-semibold text-white text-sm">{exp.title}</span>
-                    <div className="text-[11px] text-slate-400 flex items-center space-x-2 mt-0.5">
+                <div key={exp.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-slate-800/20">
+                  <div className="min-w-0 flex-1">
+                    <span className="font-semibold text-white text-sm break-words block">{exp.title}</span>
+                    <div className="text-[11px] text-slate-400 flex flex-wrap items-center gap-2 mt-0.5">
                       <span className="px-1.5 py-0.5 bg-slate-800 rounded text-[10px] text-slate-300">
                         {exp.category}
                       </span>
                       {exp.dueDateDay && <span>Due day: {exp.dueDateDay}</span>}
                     </div>
                   </div>
-                  <div className="flex items-center space-x-4">
+                  <div className="flex items-center justify-between sm:justify-end space-x-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/60">
                     <span className="text-base font-bold font-mono text-white">
                       {currency}{exp.amount.toLocaleString()} / mo
                     </span>
@@ -278,10 +270,10 @@ export default function ExpensesManagerPage() {
         {/* Other Living Expenses */}
         {otherExpenses.length > 0 && (
           <div className="rounded-3xl bg-slate-900/60 border border-slate-800 overflow-hidden">
-            <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
+            <div className="p-4 sm:p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-950/40">
               <div className="flex items-center space-x-2">
-                <ShoppingBag className="w-5 h-5 text-amber-400" />
-                <h2 className="text-base font-bold text-white">Lifestyle & Living Essentials</h2>
+                <ShoppingBag className="w-5 h-5 text-amber-400 shrink-0" />
+                <h2 className="text-base font-bold text-white">Lifestyle &amp; Living Essentials</h2>
               </div>
               <span className="text-xs font-mono text-amber-400 font-semibold">
                 {currency}{(metrics.otherLivingExpenses || 0).toLocaleString()} / mo
@@ -290,14 +282,14 @@ export default function ExpensesManagerPage() {
 
             <div className="divide-y divide-slate-800/80">
               {otherExpenses.map((exp: any) => (
-                <div key={exp.id} className="p-5 flex items-center justify-between hover:bg-slate-800/20">
-                  <div>
-                    <span className="font-semibold text-white text-sm">{exp.title}</span>
-                    <span className="ml-2 px-1.5 py-0.5 bg-slate-800 rounded text-[10px] text-slate-300">
+                <div key={exp.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-slate-800/20">
+                  <div className="min-w-0 flex-1 flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-white text-sm break-words">{exp.title}</span>
+                    <span className="px-1.5 py-0.5 bg-slate-800 rounded text-[10px] text-slate-300 shrink-0">
                       {exp.category}
                     </span>
                   </div>
-                  <div className="flex items-center space-x-4">
+                  <div className="flex items-center justify-between sm:justify-end space-x-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/60">
                     <span className="text-base font-bold font-mono text-white">
                       {currency}{exp.amount.toLocaleString()} / mo
                     </span>
@@ -318,7 +310,7 @@ export default function ExpensesManagerPage() {
       {/* Add Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-md p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-5">
+          <div className="w-full max-w-md max-h-[90vh] overflow-y-auto p-5 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-5">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <h3 className="text-lg font-bold text-white">Add Bill, Rent or Expense</h3>
               <button
@@ -337,12 +329,12 @@ export default function ExpensesManagerPage() {
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. City Center Apartment Rent, Electric Bill, Netflix"
+                  placeholder="e.g. Apartment Rent, Electric Bill, Fiber"
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-600 outline-none"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Category</label>
                   <select
@@ -352,10 +344,10 @@ export default function ExpensesManagerPage() {
                   >
                     <option value="RENT_HOUSING">Rent / Housing</option>
                     <option value="UTILITIES">Utilities (Power, Water, Gas)</option>
-                    <option value="SUBSCRIPTIONS">Subscriptions & Internet</option>
-                    <option value="GROCERIES">Groceries & Food</option>
-                    <option value="TRANSPORT">Transport & Gas</option>
-                    <option value="HEALTHCARE">Healthcare & Insurance</option>
+                    <option value="SUBSCRIPTIONS">Subscriptions &amp; Internet</option>
+                    <option value="GROCERIES">Groceries &amp; Food</option>
+                    <option value="TRANSPORT">Transport &amp; Gas</option>
+                    <option value="HEALTHCARE">Healthcare &amp; Insurance</option>
                     <option value="OTHER">Other Discretionary</option>
                   </select>
                 </div>
@@ -370,7 +362,7 @@ export default function ExpensesManagerPage() {
                     required
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    placeholder="e.g. 1800"
+                    placeholder="e.g. 25000"
                     className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono outline-none"
                   />
                 </div>
@@ -386,7 +378,7 @@ export default function ExpensesManagerPage() {
                   max="31"
                   value={dueDateDay}
                   onChange={(e) => setDueDateDay(e.target.value)}
-                  placeholder="e.g. 1st or 15th"
+                  placeholder="e.g. 1 or 15"
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white font-mono outline-none"
                 />
               </div>
